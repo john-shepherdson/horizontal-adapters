@@ -1,0 +1,3568 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "eosc API",
+    "description": "A single platform for providers to onboard their organization, register and manage their resources.",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version": "5.1.0"
+  },
+  "paths": {},
+  "components": {
+    "schemas": {
+      "Vocabulary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "extras": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AlternativeIdentifier": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "ServiceMainContact": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "organisation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "firstName",
+          "lastName"
+        ]
+      },
+      "ServiceProviderDomain": {
+        "type": "object",
+        "properties": {
+          "scientificDomain": {
+            "type": "string"
+          },
+          "scientificSubdomain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scientificDomain",
+          "scientificSubdomain"
+        ]
+      },
+      "TrainingResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "title": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "resourceOrganisation": {
+            "type": "string"
+          },
+          "resourceProviders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "url": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "urlType": {
+            "type": "string"
+          },
+          "eoscRelatedServices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alternativeIdentifiers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlternativeIdentifier"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "license": {
+            "type": "string"
+          },
+          "accessRights": {
+            "type": "string"
+          },
+          "versionDate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-01-01"
+          },
+          "targetGroups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "learningResourceTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "learningOutcomes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expertiseLevel": {
+            "type": "string"
+          },
+          "contentResourceTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "qualifications": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "duration": {
+            "type": "string"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "geographicalAvailabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scientificDomains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceProviderDomain"
+            }
+          },
+          "contact": {
+            "$ref": "#/components/schemas/ServiceMainContact"
+          },
+          "catalogueId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessRights",
+          "authors",
+          "catalogueId",
+          "contact",
+          "expertiseLevel",
+          "geographicalAvailabilities",
+          "languages",
+          "learningOutcomes",
+          "license",
+          "resourceOrganisation",
+          "scientificDomains",
+          "targetGroups",
+          "title",
+          "url",
+          "versionDate"
+        ]
+      },
+      "Identifiers": {
+        "type": "object",
+        "properties": {
+          "originalId": {
+            "type": "string"
+          },
+          "pid": {
+            "type": "string"
+          }
+        }
+      },
+      "LoggingInfo": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "userEmail": {
+            "type": "string"
+          },
+          "userFullName": {
+            "type": "string"
+          },
+          "userRole": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "actionType": {
+            "type": "string"
+          }
+        }
+      },
+      "Metadata": {
+        "type": "object",
+        "properties": {
+          "registeredBy": {
+            "type": "string"
+          },
+          "registeredAt": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "modifiedAt": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "published": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MigrationStatus": {
+        "type": "object",
+        "properties": {
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "modified": {
+            "type": "string"
+          },
+          "migrationDate": {
+            "type": "string"
+          },
+          "resolutionDate": {
+            "type": "string"
+          },
+          "modelVersion": {
+            "type": "string"
+          }
+        }
+      },
+      "TrainingResourceBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "auditState": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "trainingResource": {
+            "$ref": "#/components/schemas/TrainingResource"
+          }
+        }
+      },
+      "MultimediaPair": {
+        "type": "object",
+        "properties": {
+          "multimediaURL": {
+            "type": "string",
+            "format": "url"
+          },
+          "multimediaName": {
+            "type": "string"
+          }
+        }
+      },
+      "Service": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "abbreviation": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "resourceOrganisation": {
+            "type": "string"
+          },
+          "resourceProviders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "webpage": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "alternativeIdentifiers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlternativeIdentifier"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "multimedia": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MultimediaPair"
+            }
+          },
+          "useCases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UseCasesPair"
+            }
+          },
+          "scientificDomains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceProviderDomain"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceCategory"
+            }
+          },
+          "targetUsers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "accessTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "accessModes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "horizontalService": {
+            "type": "boolean"
+          },
+          "serviceCategories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "marketplaceLocations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "geographicalAvailabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "languageAvailabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resourceGeographicLocations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mainContact": {
+            "$ref": "#/components/schemas/ServiceMainContact"
+          },
+          "publicContacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServicePublicContact"
+            }
+          },
+          "helpdeskEmail": {
+            "type": "string"
+          },
+          "securityContactEmail": {
+            "type": "string"
+          },
+          "trl": {
+            "type": "string"
+          },
+          "lifeCycleStatus": {
+            "type": "string"
+          },
+          "certifications": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "standards": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openSourceTechnologies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version": {
+            "type": "string"
+          },
+          "lastUpdate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-01-01"
+          },
+          "changeLog": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requiredResources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relatedResources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relatedPlatforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "fundingBody": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fundingPrograms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "grantProjectNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "helpdeskPage": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "userManual": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "termsOfUse": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "privacyPolicy": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "accessPolicy": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "resourceLevel": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "trainingInformation": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "statusMonitoring": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "maintenance": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "orderType": {
+            "type": "string"
+          },
+          "order": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "paymentModel": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "pricing": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          }
+        },
+        "required": [
+          "abbreviation",
+          "catalogueId",
+          "categories",
+          "description",
+          "geographicalAvailabilities",
+          "helpdeskEmail",
+          "languageAvailabilities",
+          "logo",
+          "mainContact",
+          "name",
+          "orderType",
+          "privacyPolicy",
+          "publicContacts",
+          "resourceOrganisation",
+          "scientificDomains",
+          "securityContactEmail",
+          "tagline",
+          "targetUsers",
+          "termsOfUse",
+          "trl",
+          "webpage"
+        ]
+      },
+      "ServiceCategory": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "subcategory": {
+            "type": "string"
+          }
+        }
+      },
+      "ServicePublicContact": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          },
+          "organisation": {
+            "type": "string"
+          }
+        }
+      },
+      "UseCasesPair": {
+        "type": "object",
+        "properties": {
+          "useCaseURL": {
+            "type": "string",
+            "format": "url"
+          },
+          "useCaseName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "useCaseURL"
+        ]
+      },
+      "EOSCIFGuidelines": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "url"
+          },
+          "semanticRelationship": {
+            "type": "string"
+          }
+        }
+      },
+      "ResourceExtras": {
+        "type": "object",
+        "properties": {
+          "eoscIFGuidelines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EOSCIFGuidelines"
+            }
+          }
+        }
+      },
+      "ServiceBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "resourceExtras": {
+            "$ref": "#/components/schemas/ResourceExtras"
+          },
+          "auditState": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "service": {
+            "$ref": "#/components/schemas/Service"
+          }
+        }
+      },
+      "Metric": {
+        "type": "object",
+        "properties": {
+          "probe": {
+            "type": "string",
+            "format": "url"
+          },
+          "metric": {
+            "type": "string",
+            "format": "url"
+          }
+        }
+      },
+      "Monitoring": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "serviceId": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "monitoredBy": {
+            "type": "string"
+          },
+          "monitoringGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonitoringGroup"
+            }
+          }
+        },
+        "required": [
+          "catalogueId",
+          "monitoringGroups",
+          "serviceId"
+        ]
+      },
+      "MonitoringGroup": {
+        "type": "object",
+        "properties": {
+          "serviceType": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            }
+          }
+        }
+      },
+      "Helpdesk": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "serviceId": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "helpdeskType": {
+            "type": "string"
+          },
+          "supportGroups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "organisation": {
+            "type": "string"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "agents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "signatures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ticketPreservation": {
+            "type": "boolean"
+          },
+          "webform": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "catalogueId"
+        ]
+      },
+      "ResourceInteroperabilityRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "interoperabilityRecordIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "catalogueId",
+          "interoperabilityRecordIds",
+          "resourceId"
+        ]
+      },
+      "Provider": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "abbreviation": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "legalEntity": {
+            "type": "boolean"
+          },
+          "legalStatus": {
+            "type": "string"
+          },
+          "hostingLegalEntity": {
+            "type": "string"
+          },
+          "alternativeIdentifiers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlternativeIdentifier"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "multimedia": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MultimediaPair"
+            }
+          },
+          "scientificDomains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceProviderDomain"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "structureTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "location": {
+            "$ref": "#/components/schemas/ProviderLocation"
+          },
+          "mainContact": {
+            "$ref": "#/components/schemas/ProviderMainContact"
+          },
+          "publicContacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProviderPublicContact"
+            }
+          },
+          "lifeCycleStatus": {
+            "type": "string"
+          },
+          "certifications": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "participatingCountries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "esfriDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "esfriType": {
+            "type": "string"
+          },
+          "merilScientificDomains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProviderMerilDomain"
+            }
+          },
+          "areasOfActivity": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "societalGrandChallenges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nationalRoadmaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/User"
+            }
+          }
+        },
+        "required": [
+          "abbreviation",
+          "catalogueId",
+          "description",
+          "id",
+          "legalEntity",
+          "location",
+          "logo",
+          "mainContact",
+          "name",
+          "publicContacts",
+          "users",
+          "website"
+        ]
+      },
+      "ProviderLocation": {
+        "type": "object",
+        "properties": {
+          "streetNameAndNumber": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "city",
+          "country",
+          "postalCode",
+          "streetNameAndNumber"
+        ]
+      },
+      "ProviderMainContact": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "firstName"
+        ]
+      },
+      "ProviderMerilDomain": {
+        "type": "object",
+        "properties": {
+          "merilScientificDomain": {
+            "type": "string"
+          },
+          "merilScientificSubdomain": {
+            "type": "string"
+          }
+        }
+      },
+      "ProviderPublicContact": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "surname": {
+            "type": "string"
+          }
+        }
+      },
+      "ContactInfoTransfer": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "acceptedTransfer": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProviderBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "templateStatus": {
+            "type": "string"
+          },
+          "auditState": {
+            "type": "string"
+          },
+          "transferContactInformation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactInfoTransfer"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          }
+        }
+      },
+      "Creator": {
+        "type": "object",
+        "properties": {
+          "creatorNameTypeInfo": {
+            "$ref": "#/components/schemas/CreatorNameTypeInfo"
+          },
+          "givenName": {
+            "type": "string"
+          },
+          "familyName": {
+            "type": "string"
+          },
+          "nameIdentifier": {
+            "type": "string"
+          },
+          "creatorAffiliationInfo": {
+            "$ref": "#/components/schemas/CreatorAffiliationInfo"
+          }
+        },
+        "required": [
+          "creatorNameTypeInfo"
+        ]
+      },
+      "CreatorAffiliationInfo": {
+        "type": "object",
+        "properties": {
+          "affiliation": {
+            "type": "string"
+          },
+          "affiliationIdentifier": {
+            "type": "string"
+          }
+        }
+      },
+      "CreatorNameTypeInfo": {
+        "type": "object",
+        "properties": {
+          "creatorName": {
+            "type": "string"
+          },
+          "nameType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "creatorName",
+          "nameType"
+        ]
+      },
+      "IdentifierInfo": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string"
+          },
+          "identifierType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "identifierType"
+        ]
+      },
+      "InteroperabilityRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(auto-assigned)"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "providerId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "identifierInfo": {
+            "$ref": "#/components/schemas/IdentifierInfo"
+          },
+          "creators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Creator"
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "publicationYear": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resourceTypesInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceTypeInfo"
+            }
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "relatedStandards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelatedStandard"
+            }
+          },
+          "rights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Right"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "eoscGuidelineType": {
+            "type": "string"
+          },
+          "eoscIntegrationOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alternativeIdentifiers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlternativeIdentifier"
+            }
+          }
+        },
+        "required": [
+          "catalogueId",
+          "creators",
+          "description",
+          "eoscGuidelineType",
+          "id",
+          "identifierInfo",
+          "providerId",
+          "publicationYear",
+          "resourceTypesInfo",
+          "rights",
+          "status",
+          "title"
+        ]
+      },
+      "RelatedStandard": {
+        "type": "object",
+        "properties": {
+          "relatedStandardIdentifier": {
+            "type": "string"
+          },
+          "relatedStandardURI": {
+            "type": "string",
+            "format": "url"
+          }
+        }
+      },
+      "ResourceTypeInfo": {
+        "type": "object",
+        "properties": {
+          "resourceType": {
+            "type": "string"
+          },
+          "resourceTypeGeneral": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceType",
+          "resourceTypeGeneral"
+        ]
+      },
+      "Right": {
+        "type": "object",
+        "properties": {
+          "rightTitle": {
+            "type": "string"
+          },
+          "rightURI": {
+            "type": "string",
+            "format": "url"
+          },
+          "rightIdentifier": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rightIdentifier",
+          "rightTitle",
+          "rightURI"
+        ]
+      },
+      "InteroperabilityRecordBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "auditState": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "interoperabilityRecord": {
+            "$ref": "#/components/schemas/InteroperabilityRecord"
+          }
+        }
+      },
+      "DeployableService": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "name": {
+            "type": "string"
+          },
+          "acronym": {
+            "type": "string"
+          },
+          "resourceOrganisation": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "scientificDomains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceProviderDomain"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "creators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Creator"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "version": {
+            "type": "string"
+          },
+          "lastUpdate": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2020-01-01"
+          },
+          "softwareLicense": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "catalogueId",
+          "creators",
+          "name",
+          "resourceOrganisation",
+          "url",
+          "version"
+        ]
+      },
+      "DeployableServiceBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "auditState": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "deployableService": {
+            "$ref": "#/components/schemas/DeployableService"
+          }
+        }
+      },
+      "Datasource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "serviceId": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "submissionPolicyURL": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "preservationPolicyURL": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "versionControl": {
+            "type": "boolean"
+          },
+          "persistentIdentitySystems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersistentIdentitySystem"
+            }
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "datasourceClassification": {
+            "type": "string"
+          },
+          "researchEntityTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "thematic": {
+            "type": "boolean"
+          },
+          "researchProductLicensings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResearchProductLicensing"
+            }
+          },
+          "researchProductAccessPolicies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "researchProductMetadataLicensing": {
+            "$ref": "#/components/schemas/ResearchProductMetadataLicensing"
+          },
+          "researchProductMetadataAccessPolicies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "harvestable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "catalogueId",
+          "datasourceClassification",
+          "jurisdiction",
+          "researchEntityTypes",
+          "serviceId",
+          "thematic"
+        ]
+      },
+      "PersistentIdentitySystem": {
+        "type": "object",
+        "properties": {
+          "persistentIdentityEntityType": {
+            "type": "string"
+          },
+          "persistentIdentityEntityTypeSchemes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ResearchProductLicensing": {
+        "type": "object",
+        "properties": {
+          "researchProductLicenseName": {
+            "type": "string"
+          },
+          "researchProductLicenseURL": {
+            "type": "string",
+            "format": "url"
+          }
+        },
+        "required": [
+          "researchProductLicenseName",
+          "researchProductLicenseURL"
+        ]
+      },
+      "ResearchProductMetadataLicensing": {
+        "type": "object",
+        "properties": {
+          "researchProductMetadataLicenseName": {
+            "type": "string"
+          },
+          "researchProductMetadataLicenseURL": {
+            "type": "string",
+            "format": "url"
+          }
+        },
+        "required": [
+          "researchProductMetadataLicenseName",
+          "researchProductMetadataLicenseURL"
+        ]
+      },
+      "ConfigurationTemplate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "interoperabilityRecordId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "formModel": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "catalogueId",
+          "description",
+          "formModel",
+          "interoperabilityRecordId",
+          "name"
+        ]
+      },
+      "ConfigurationTemplateInstance": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "configurationTemplateId": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "catalogueId",
+          "configurationTemplateId",
+          "payload",
+          "resourceId"
+        ]
+      },
+      "Catalogue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "abbreviation": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "legalEntity": {
+            "type": "boolean"
+          },
+          "legalStatus": {
+            "type": "string"
+          },
+          "hostingLegalEntity": {
+            "type": "string"
+          },
+          "inclusionCriteria": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "validationProcess": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "endOfLife": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com"
+          },
+          "multimedia": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MultimediaPair"
+            }
+          },
+          "scientificDomains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceProviderDomain"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "location": {
+            "$ref": "#/components/schemas/ProviderLocation"
+          },
+          "mainContact": {
+            "$ref": "#/components/schemas/ProviderMainContact"
+          },
+          "publicContacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProviderPublicContact"
+            }
+          },
+          "participatingCountries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/User"
+            }
+          }
+        },
+        "required": [
+          "abbreviation",
+          "description",
+          "endOfLife",
+          "id",
+          "inclusionCriteria",
+          "legalEntity",
+          "location",
+          "logo",
+          "mainContact",
+          "name",
+          "publicContacts",
+          "scope",
+          "users",
+          "validationProcess",
+          "website"
+        ]
+      },
+      "CatalogueBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "auditState": {
+            "type": "string"
+          },
+          "transferContactInformation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactInfoTransfer"
+            }
+          },
+          "catalogue": {
+            "$ref": "#/components/schemas/Catalogue"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Adapter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "(required on PUT only)"
+          },
+          "name": {
+            "type": "string"
+          },
+          "catalogueId": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "linkedResource": {
+            "$ref": "#/components/schemas/LinkedResource"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://example.com"
+          },
+          "documentation": {
+            "type": "string",
+            "format": "uri"
+          },
+          "repository": {
+            "type": "string",
+            "format": "uri"
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "programmingLanguage": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "changeLog": {
+            "type": "string"
+          },
+          "lastUpdate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "admins": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/User"
+            }
+          }
+        },
+        "required": [
+          "admins",
+          "catalogueId",
+          "changeLog",
+          "description",
+          "documentation",
+          "lastUpdate",
+          "license",
+          "linkedResource",
+          "name",
+          "programmingLanguage",
+          "repository",
+          "version"
+        ]
+      },
+      "LinkedResource": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "AdapterBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "auditState": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "adapter": {
+            "$ref": "#/components/schemas/Adapter"
+          }
+        }
+      },
+      "MonitoringBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "monitoring": {
+            "$ref": "#/components/schemas/Monitoring"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "HelpdeskBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "helpdesk": {
+            "$ref": "#/components/schemas/Helpdesk"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "ResourceInteroperabilityRecordBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "resourceInteroperabilityRecord": {
+            "$ref": "#/components/schemas/ResourceInteroperabilityRecord"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "DatasourceBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "status": {
+            "type": "string"
+          },
+          "originalOpenAIREId": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "datasource": {
+            "$ref": "#/components/schemas/Datasource"
+          }
+        }
+      },
+      "Facet": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Value"
+            }
+          }
+        }
+      },
+      "PagingVocabulary": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vocabulary"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "Value": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "VocabularyTree": {
+        "type": "object",
+        "properties": {
+          "vocabulary": {
+            "$ref": "#/components/schemas/Vocabulary"
+          },
+          "children": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "PagingTrainingResourceBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingResourceBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "BrowsingTrainingResource": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingResource"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingLoggingInfo": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingTrainingResource": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingResource"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingServiceBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "BrowsingService": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingService": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingObject": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {}
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "MultiValueMapStringObject": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {}
+        },
+        "properties": {
+          "all": {
+            "type": "object",
+            "additionalProperties": {},
+            "writeOnly": true
+          },
+          "empty": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BrowsingServiceBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "MonitoringStatus": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "availability": {
+            "type": "string"
+          },
+          "reliability": {
+            "type": "string"
+          },
+          "unknown": {
+            "type": "string"
+          },
+          "uptime": {
+            "type": "string"
+          },
+          "downtime": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "PagingMonitoringBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonitoringBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingMonitoring": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Monitoring"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingHelpdeskBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelpdeskBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingHelpdesk": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Helpdesk"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingResourceInteroperabilityRecordBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceInteroperabilityRecordBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingResourceInteroperabilityRecord": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceInteroperabilityRecord"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingProviderBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProviderBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingProvider": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Provider"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingInteroperabilityRecordBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InteroperabilityRecordBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingInteroperabilityRecord": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InteroperabilityRecord"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingDeployableServiceBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeployableServiceBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingDeployableService": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeployableService"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingDatasource": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Datasource"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingDatasourceBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DatasourceBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "ConfigurationTemplateInstanceBundle": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/Metadata"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "identifiers": {
+            "$ref": "#/components/schemas/Identifiers"
+          },
+          "migrationStatus": {
+            "$ref": "#/components/schemas/MigrationStatus"
+          },
+          "loggingInfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoggingInfo"
+            }
+          },
+          "latestAuditInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestOnboardingInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "latestUpdateInfo": {
+            "$ref": "#/components/schemas/LoggingInfo"
+          },
+          "configurationTemplateInstance": {
+            "$ref": "#/components/schemas/ConfigurationTemplateInstance"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "PagingConfigurationTemplateInstanceBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigurationTemplateInstanceBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingConfigurationTemplateInstance": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigurationTemplateInstance"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingAdapterBundle": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdapterBundle"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingAdapter": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Adapter"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingResourceHistory": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResourceHistory"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "ResourceHistory": {
+        "type": "object",
+        "properties": {
+          "registeredBy": {
+            "type": "string"
+          },
+          "registeredAt": {
+            "type": "string"
+          },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "modifiedAt": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          },
+          "versionChange": {
+            "type": "boolean"
+          },
+          "coreVersionId": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogueValue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "catalogue": {
+            "type": "string"
+          }
+        }
+      },
+      "MapValuesCatalogueValue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogueValue"
+            }
+          }
+        }
+      },
+      "BrowsingDeployableService": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeployableService"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "OpenAIREMetrics": {
+        "type": "object",
+        "properties": {
+          "pageViews": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalDownloads": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalOpenaireDownloads": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalViews": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalOpenaireViews": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PagingConfigurationTemplate": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigurationTemplate"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      },
+      "PagingCatalogue": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Catalogue"
+            }
+          },
+          "facets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Facet"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer-key": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

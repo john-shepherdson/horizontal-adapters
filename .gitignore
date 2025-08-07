@@ -1,0 +1,27 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Java
+target/
+*.class
+
+# IDEs
+.idea/
+
+# OpenAPI
+openapitools.json
+*.iml
+
+# General
+*.log
+.DS_Store
+*.bak
+*.swp
+.idea/
