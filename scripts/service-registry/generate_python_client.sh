@@ -8,8 +8,8 @@ if [ -z "$VERSION" ]; then
   exit 1
 fi
 
-SPEC_PATH="../openapi-specs/${VERSION}.json"
-OUTPUT_DIR="../clients/python/service-registry"
+SPEC_PATH="../../openapi-specs/${VERSION}.json"
+OUTPUT_DIR="../../clients/python/service-registry/full"
 
 echo "Generating Python SDK for version $VERSION using spec $SPEC_PATH"
 
@@ -18,5 +18,5 @@ openapi-generator-cli generate \
   -g python \
   -o "$OUTPUT_DIR" \
   --global-property apis=service,supportingFiles,models \
-  --additional-properties=packageName=service_registry_python_client,packageVersion="$VERSION"
+  --additional-properties=packageName=service_registry_python_client_full,packageVersion="$VERSION"
 

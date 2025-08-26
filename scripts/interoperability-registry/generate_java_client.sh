@@ -8,8 +8,8 @@ if [ -z "$VERSION" ]; then
   exit 1
 fi
 
-SPEC_PATH="../openapi-specs/${VERSION}.json"
-OUTPUT_DIR="../clients/java/interoperability-registry"
+SPEC_PATH="../../openapi-specs/${VERSION}.json"
+OUTPUT_DIR="../../clients/java/interoperability-registry/full"
 
 echo "Generating Java SDK for version $VERSION using spec $SPEC_PATH"
 
@@ -18,4 +18,4 @@ openapi-generator-cli generate \
   -g java \
   -o "$OUTPUT_DIR" \
   --global-property apis=InteroperabilityRecord,supportingFiles,models \
-  --additional-properties=library=webclient,useSpringBoot3=true,artifactId=interoperability-registry-java-client,artifactVersion="$VERSION"
+  --additional-properties=library=webclient,useSpringBoot3=true,artifactId=interoperability-registry-java-client-full,artifactVersion="$VERSION"
