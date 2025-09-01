@@ -14,7 +14,6 @@ It is a CLI tool that allows quick generation of client SDKs from OpenAPI specif
 
 The Service Catalogue exposes an **OpenAPI v3.1** document at: [/api/api-docs/resource-catalogue]()
 
-
 By providing this URL to the generator, you can create client libraries in any supported language.
 
 ---
@@ -30,20 +29,29 @@ Before generating clients, make sure you have:
 
 ## Usage
 
-To simplify client generation, this repository includes ready-to-use **shell scripts** for both **Java** and **Python** clients, covering the:
+To simplify client generation, this repository includes ready-to-use **shell scripts** for both **Java** and **Python**
+clients, covering the:
 
 - **Service Registry**
 - **Interoperability Registry**
 
-### Running a Script
+### Running the Scripts
 
 Pass the URL of the Service Catalogue OpenAPI specification as an argument. For example:
 
-```bash
-cd scripts/service-registry
-sh ./generate_java_client.sh https://example.com/api/api-docs/resource-catalogue
-sh ./generate_python_client.sh https://example.com/api/api-docs/resource-catalogue
-```
+1. Service Registry
+  ```bash
+  cd scripts/service-registry
+  sh ./generate_java_client.sh https://example.com/api/api-docs/resource-catalogue
+  sh ./generate_python_client.sh https://example.com/api/api-docs/resource-catalogue
+  ```
+
+2. Interoperability Registry
+  ```bash
+  cd scripts/interoperability-registry
+  sh ./generate_java_client.sh https://example.com/api/api-docs/resource-catalogue
+  sh ./generate_python_client.sh https://example.com/api/api-docs/resource-catalogue
+  ```
 
 ---
 
@@ -52,6 +60,7 @@ sh ./generate_python_client.sh https://example.com/api/api-docs/resource-catalog
 ### Java (Spring WebClient)
 
 1. Generate the Service Registry client:
+
   ```bash
   openapi-generator-cli generate \
   -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
@@ -60,7 +69,9 @@ sh ./generate_python_client.sh https://example.com/api/api-docs/resource-catalog
   --global-property apis=Service,supportingFiles,models \
   --additional-properties=library=webclient,useSpringBoot3=true,artifactId=service-registry-client
 ```
+
 2. Generate the Interoperability Registry client:
+
   ```bash
   openapi-generator-cli generate \
   -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
@@ -69,8 +80,10 @@ sh ./generate_python_client.sh https://example.com/api/api-docs/resource-catalog
   --global-property apis=InteroperabilityRecord,supportingFiles,models \
   --additional-properties=library=webclient,useSpringBoot3=true,artifactId=service-registry-client
 ```
+
 3. Add both to your project (Maven or Gradle).
 4. Use them:
+
 ```java
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.api.InteroperabilityRecordApi;
@@ -112,7 +125,9 @@ public class DemoApplication {
 ```
 
 ### Python
+
 1. Generate the Service Registry client:
+
   ```bash
   openapi-generator-cli generate \
   -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
@@ -121,7 +136,9 @@ public class DemoApplication {
   --global-property apis=service,supportingFiles,models \
   --additional-properties=packageName=service_registry_client
 ```
+
 2. Generate the Interoperability Registry client:
+
   ```bash
   openapi-generator-cli generate \
   -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
@@ -130,8 +147,10 @@ public class DemoApplication {
   --global-property apis=interoperability_record,supportingFiles,models \
   --additional-properties=packageName=interoperability_registry_client
 ```
+
 3. Install it using pip: `pip install ./interoperability_registry_client`
 4. Use it in your project:
+
 ```python
 from service_registry_client import Configuration as SRConfiguration, ApiClient as SRApiClient
 from service_registry_client.api.service_api import ServiceApi
