@@ -78,7 +78,7 @@ Pass the URL of the Service Catalogue OpenAPI specification as an argument. For 
   -g java \
   -o "$OUTPUT_DIR" \
   --global-property apis=InteroperabilityRecord,supportingFiles,models \
-  --additional-properties=library=webclient,useSpringBoot3=true,artifactId=service-registry-client
+  --additional-properties=library=webclient,useSpringBoot3=true,artifactId=interoperability-registry-client
 ```
 
 3. Add both to your project (Maven or Gradle).
@@ -148,7 +148,11 @@ public class DemoApplication {
   --additional-properties=packageName=interoperability_registry_client
 ```
 
-3. Install it using pip: `pip install ./interoperability_registry_client`
+3. Install them using pip: 
+  ```bash
+  pip install ./service_registry
+  pip install ./interoperability_registry
+  ```
 4. Use it in your project:
 
 ```python
