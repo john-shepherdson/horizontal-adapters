@@ -19,3 +19,6 @@ openapi-generator-cli generate \
   --global-property apis=service,supportingFiles,models \
   --additional-properties=packageName=service_registry_client
 
+# Fix license name (TODO: remove when spec is fixed)
+FILE="$OUTPUT_DIR/pyproject.toml"
+sed -i 's/^license = .*/license = "Apache-2.0"/' $FILE
