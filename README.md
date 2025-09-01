@@ -21,27 +21,28 @@ By providing this URL to the generator, you can create client libraries in any s
 
 ## Prerequisites
 
-Before generating clients, ensure you have:
+Before generating clients, make sure you have:
 
-- **OpenAPI Generator CLI** (see installation steps below)
+- **OpenAPI Generator CLI** – [installation guide](https://openapi-generator.tech/docs/installation)
 - Network access to the Service Catalogue’s API endpoint
 
 ---
 
 ## Usage
 
-### 1. Install OpenAPI Generator CLI
-Follow the installation guide in the [official documentation](https://openapi-generator.tech/docs/installation).
+To simplify client generation, this repository includes ready-to-use **shell scripts** for both **Java** and **Python** clients, covering the:
 
-### 2. Generate a Client
+- **Service Registry**
+- **Interoperability Registry**
 
-For example, to generate a **Java** client:
+### Running a Script
+
+Pass the URL of the Service Catalogue OpenAPI specification as an argument. For example:
 
 ```bash
-openapi-generator-cli generate \
-  -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
-  -g java \
-  -o "$OUTPUT_DIR"
+cd scripts/service-registry
+sh ./generate_java_client.sh https://example.com/api/api-docs/resource-catalogue
+sh ./generate_python_client.sh https://example.com/api/api-docs/resource-catalogue
 ```
 
 ---
@@ -50,54 +51,114 @@ openapi-generator-cli generate \
 
 ### Java (Spring WebClient)
 
-1. Generate the client: 
+1. Generate the Service Registry client:
   ```bash
   openapi-generator-cli generate \
   -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
   -g java \
   -o "$OUTPUT_DIR" \
+  --global-property apis=Service,supportingFiles,models \
   --additional-properties=library=webclient,useSpringBoot3=true,artifactId=service-registry-client
 ```
-2. Add it to your project (Maven or Gradle).
-3. Use it in your Spring Boot service:
+2. Generate the Interoperability Registry client:
+  ```bash
+  openapi-generator-cli generate \
+  -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
+  -g java \
+  -o "$OUTPUT_DIR" \
+  --global-property apis=InteroperabilityRecord,supportingFiles,models \
+  --additional-properties=library=webclient,useSpringBoot3=true,artifactId=service-registry-client
+```
+3. Add both to your project (Maven or Gradle).
+4. Use them:
 ```java
 import org.openapitools.client.ApiClient;
-import org.openapitools.client.api.ResourceApi;
+import org.openapitools.client.api.InteroperabilityRecordApi;
+import org.openapitools.client.api.ServiceApi;
+import org.openapitools.client.model.InteroperabilityRecord;
+import org.openapitools.client.model.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-public class Example {
-public static void main(String[] args) {
-ApiClient apiClient = new ApiClient();
-apiClient.setBasePath("https://your-service-catalogue-url");
+@SpringBootApplication
+public class DemoApplication {
 
-        ResourceApi resourceApi = new ResourceApi(apiClient);
+    private static final Logger logger = LoggerFactory.getLogger(DemoApplication.class);
 
-        // Example call
-        var resources = resourceApi.getAllResources();
-        resources.forEach(r -> System.out.println(r.getName()));
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+        ApiClient client = new ApiClient();
+        client.setBasePath("https://dev.providers.sandbox.eosc-beyond.eu/api");
+
+        // test service-registry client
+        ServiceApi serviceApi = new ServiceApi(client);
+        Service service = serviceApi.getService("21.T15999", "IedTut", "eosc")
+                .block();
+        logger.info("Successfully returned Service with id '{}' and name '{}'",
+                service.getId(), service.getName());
+
+
+        // test interoperability-registry client
+        InteroperabilityRecordApi interoperabilityRecordApi = new InteroperabilityRecordApi(client);
+        InteroperabilityRecord record =
+                interoperabilityRecordApi.getInteroperabilityRecord("21.T15999", "E0Pkpi", "eosc")
+                        .block();
+        logger.info("Successfully returned Interoperability Record with id '{}' and title '{}'",
+                record.getId(), record.getTitle());
     }
 }
 ```
 
 ### Python
-1. Generate the client:
+1. Generate the Service Registry client:
   ```bash
   openapi-generator-cli generate \
   -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
   -g python \
   -o "$OUTPUT_DIR" \
+  --global-property apis=service,supportingFiles,models \
   --additional-properties=packageName=service_registry_client
 ```
-2. Install it using pip: `pip install ./service_registry_client`
-3. Use it in your project:
+2. Generate the Interoperability Registry client:
+  ```bash
+  openapi-generator-cli generate \
+  -i "https://$BASE_URL/api/api-docs/resource-catalogue" \
+  -g python \
+  -o "$OUTPUT_DIR" \
+  --global-property apis=interoperability_record,supportingFiles,models \
+  --additional-properties=packageName=interoperability_registry_client
+```
+3. Install it using pip: `pip install ./interoperability_registry_client`
+4. Use it in your project:
 ```python
-from service_registry_client import ApiClient, Configuration
-from service_registry_client.api import resource_api
+from service_registry_client import Configuration as SRConfiguration, ApiClient as SRApiClient
+from service_registry_client.api.service_api import ServiceApi
 
-config = Configuration(host="https://your-service-catalogue-url")
+from interoperability_registry_client import Configuration as IRConfiguration, ApiClient as IRApiClient
+from interoperability_registry_client.api.interoperability_record_api import InteroperabilityRecordApi
 
-with ApiClient(config) as api_client:
-    api_instance = resource_api.ResourceApi(api_client)
-    resources = api_instance.get_all_resources()
-    for r in resources:
-        print(r.name)
+base_url = "https://[your-service-catalogue-url]"
+
+# Initialize service-registry client
+sr_config = SRConfiguration(host=base_url)
+with SRApiClient(configuration=sr_config) as sr_client:
+    service_api = ServiceApi(sr_client)
+    try:
+        service = service_api.get_service("21.T15999", "IedTut", "eosc")
+        print(f"Successfully returned Service with id '{service.id}' and name '{service.name}'")
+    except Exception as e:
+        print(f"Error fetching Service: {e}")
+
+# Initialize interoperability-registry client
+ir_config = IRConfiguration(host=base_url)
+with IRApiClient(configuration=ir_config) as ir_client:
+    interoperability_api = InteroperabilityRecordApi(ir_client)
+    try:
+        record = interoperability_api.get_interoperability_record("21.T15999", "E0Pkpi", "eosc")
+        print(f"Successfully returned Service with id '{record.id}' and name '{record.name}'")
+    except Exception as e:
+        print(f"Error fetching Interoperability Record: {e}")
+
 ```
