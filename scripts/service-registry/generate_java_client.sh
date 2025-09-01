@@ -1,21 +1,20 @@
 #!/bin/bash
 set -e
 
-VERSION="$1"
+SPEC_URL="$1"
 
-if [ -z "$VERSION" ]; then
-  echo "Usage: $0 <version-tag>"
+if [ -z "$SPEC_URL" ]; then
+  echo "Usage: $0 <spec-url>"
   exit 1
 fi
 
-SPEC_PATH="../../openapi-specs/${VERSION}.json"
-OUTPUT_DIR="../../clients/java/service-registry/full"
+OUTPUT_DIR="../../clients/java/service-registry"
 
-echo "Generating Java SDK for version $VERSION using spec $SPEC_PATH"
+echo "Generating Java client using spec: $SPEC_URL"
 
 openapi-generator-cli generate \
-  -i "$SPEC_PATH" \
+  -i "$SPEC_URL" \
   -g java \
   -o "$OUTPUT_DIR" \
   --global-property apis=Service,supportingFiles,models \
-  --additional-properties=library=webclient,useSpringBoot3=true,artifactId=service-registry-java-client-full,artifactVersion="$VERSION"
+  --additional-properties=library=webclient,useSpringBoot3=true,artifactId=service-registry-client
