@@ -1,0 +1,33 @@
+# PagingHelpdesk
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**total** | **int** |  | [optional] 
+**var_from** | **int** |  | [optional] 
+**to** | **int** |  | [optional] 
+**results** | [**List[Helpdesk]**](Helpdesk.md) |  | [optional] 
+**facets** | [**List[Facet]**](Facet.md) |  | [optional] 
+
+## Example
+
+```python
+from service_registry_client_read.models.paging_helpdesk import PagingHelpdesk
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of PagingHelpdesk from a JSON string
+paging_helpdesk_instance = PagingHelpdesk.from_json(json)
+# print the JSON string representation of the object
+print(PagingHelpdesk.to_json())
+
+# convert the object into a dict
+paging_helpdesk_dict = paging_helpdesk_instance.to_dict()
+# create an instance of PagingHelpdesk from a dict
+paging_helpdesk_from_dict = PagingHelpdesk.from_dict(paging_helpdesk_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
