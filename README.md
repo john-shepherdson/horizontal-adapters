@@ -1,4 +1,10 @@
+<div align="center">
+  <img src='https://eosc.eu/wp-content/uploads/2024/02/EOSC-Beyond-logo.png'></img>
+</div>
+
 # Horizontal Adapters – Service Catalogue Clients
+
+---
 
 This repository provides example client libraries for interacting with the **Service Catalogue** components:
 
